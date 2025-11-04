@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Decorative photo frame drawable
+    Used as an overlay layer in FrameLayout to demonstrate layering
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Outer frame border -->
+    <item>
+        <shape android:shape="rectangle">
+            <stroke
+                android:width="20dp"
+                android:color="#8B4513"/>
+            <corners android:radius="8dp"/>
+        </shape>
+    </item>
+
+    <!-- Inner frame border -->
+    <item
+        android:left="20dp"
+        android:top="20dp"
+        android:right="20dp"
+        android:bottom="20dp">
+        <shape android:shape="rectangle">
+            <stroke
+                android:width="2dp"
+                android:color="#D2691E"/>
+            <corners android:radius="4dp"/>
+        </shape>
+    </item>
+
+    <!-- Frame accent -->
+    <item
+        android:left="22dp"
+        android:top="22dp"
+        android:right="22dp"
+        android:bottom="22dp">
+        <shape android:shape="rectangle">
+            <stroke
+                android:width="1dp"
+                android:color="#FFD700"/>
+            <corners android:radius="4dp"/>
+        </shape>
+    </item>
+
+</layer-list>

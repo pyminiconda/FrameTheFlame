@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Main Layout demonstrating FrameLayout usage
+
+    Key FrameLayout Concepts Demonstrated:
+    1. Nested FrameLayouts for compartmentalized layering
+    2. Multiple child views stacked with z-ordering
+    3. Gravity positioning within FrameLayout
+    4. Overlay pattern for loading states
+    5. Combining FrameLayout with other layouts
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F5F5F5"
+    tools:context=".MainActivity">
+
+    <!-- Header -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="FrameLayout Photo Editor Demo"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:padding="16dp"
+        android:background="#6200EE"
+        android:textColor="#FFFFFF"
+        android:gravity="center"/>
+
+    <!--
+        MAIN FRAMELAYOUT CONTAINER
+        This is the primary FrameLayout demonstrating the core concept
+        Contains multiple nested components showing layering
+    -->
+    <FrameLayout
+        android:id="@+id/mainFrame"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_margin="16dp"
+        android:background="#FFFFFF"
+        android:elevation="4dp">
+
+        <!--
+            NESTED FRAMELAYOUT for Image Layers
+            Demonstrates that FrameLayouts can be nested
+            This inner FrameLayout manages all image-related layers
+        -->
+        <FrameLayout
+            android:id="@+id/imageFrame"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <!--
+                LAYER 1: Base Image (Bottom Layer)
+                This is the foundation layer - drawn first, appears at back
+            -->
+            <ImageView
+                android:id="@+id/baseImageView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/sample_image"
+                android:contentDescription="Base photo for editing"/>
+
+            <!--
+                LAYER 2: Color Filter Overlay
+                Demonstrates semi-transparent overlay technique
+                Shows how views stack in FrameLayout
+            -->
+            <View
+                android:id="@+id/filterOverlay"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="#4CAF50"
+                android:alpha="0.3"
+                android:visibility="visible"/>
+
+            <!--
+                LAYER 3: Text Overlay with Gravity
+                Demonstrates layout_gravity attribute
+                Position can be changed programmatically
+            -->
+            <TextView
+                android:id="@+id/textOverlay"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Amazing Photo"
+                android:textSize="32sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:padding="16dp"
+                android:background="#80000000"
+                android:layout_gravity="center"
+                android:shadowColor="#000000"
+                android:shadowDx="2"
+                android:shadowDy="2"
+                android:shadowRadius="4"/>
+
+            <!--
+                LAYER 4: Decorative Frame Overlay
+                Shows how ImageView borders/frames can overlay content
+            -->
+            <ImageView
+                android:id="@+id/frameOverlay"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@drawable/photo_frame"
+                android:scaleType="fitXY"
+                android:contentDescription="Decorative photo frame"/>
+
+        </FrameLayout>
+
+        <!--
+            LAYER 5: Loading Overlay (Top Layer)
+            Demonstrates the overlay pattern using FrameLayout
+            This is a common use case: showing loading state over content
+            Uses nested FrameLayout for centering the progress indicator
+        -->
+        <FrameLayout
+            android:id="@+id/loadingOverlay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#CC000000"
+            android:clickable="true"
+            android:focusable="true"
+            android:visibility="gone">
+
+            <!--
+                Loading content centered using layout_gravity
+                Demonstrates vertical and horizontal centering
+            -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:padding="32dp"
+                android:background="#FFFFFF"
+                android:elevation="8dp">
+
+                <ProgressBar
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:indeterminate="true"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Loading..."
+                    android:textSize="16sp"
+                    android:layout_marginTop="16dp"
+                    android:textColor="#000000"/>
+
+            </LinearLayout>
+
+        </FrameLayout>
+
+    </FrameLayout>
+
+    <!--
+        Control Panel
+        Uses LinearLayout to organize buttons
+        Demonstrates combining FrameLayout with other layouts
+    -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:background="#FFFFFF"
+        android:elevation="8dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Layer Controls"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp"/>
+
+        <!-- Row 1: Toggle buttons -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:weightSum="2">
+
+            <Button
+                android:id="@+id/btnToggleFilter"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_margin="4dp"
+                android:text="Hide Filter"
+                android:textSize="12sp"/>
+
+            <Button
+                android:id="@+id/btnToggleText"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_margin="4dp"
+                android:text="Hide Text"
+                android:textSize="12sp"/>
+
+        </LinearLayout>
+
+        <!-- Row 2: More controls -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:weightSum="2">
+
+            <Button
+                android:id="@+id/btnToggleFrame"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_margin="4dp"
+                android:text="Hide Frame"
+                android:textSize="12sp"/>
+
+            <Button
+                android:id="@+id/btnToggleLoading"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_margin="4dp"
+                android:text="Show Loading"
+                android:textSize="12sp"/>
+
+        </LinearLayout>
+
+        <!-- Row 3: Gravity control -->
+        <Button
+            android:id="@+id/btnChangeGravity"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="4dp"
+            android:text="Gravity: Center"
+            android:textSize="12sp"/>
+
+    </LinearLayout>
+
+</LinearLayout>

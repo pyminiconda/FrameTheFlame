@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Sample placeholder image for the base layer
+    In a real app, this would be replaced with actual photos
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <gradient
+        android:angle="135"
+        android:startColor="#667eea"
+        android:centerColor="#764ba2"
+        android:endColor="#f093fb"
+        android:type="linear"/>
+
+    <!-- Optional: Add text indicator that this is a placeholder -->
+    <size
+        android:width="300dp"
+        android:height="400dp"/>
+
+</shape>
